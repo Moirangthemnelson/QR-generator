@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Generator</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: cursive;
+      }
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: black;
+        color: thistle;
+      }
+      .container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        background: rgba(225, 225, 225, 0.3);
+        padding: 20px;
+        width: 300px;
+        height: 500px;
+        text-align: center;
+        border-radius: 10px;
+      }
+      p {
+        font-size: 20px;
+        font-weight: bold;
+        text-transform: uppercase;
+        text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ff00ff,
+          0 0 20px #231723, 0 0 25px #291515, 0 0 30px #221b1b;
+      }
+      input {
+        padding: 10px 15px;
+        width: 150px;
+        border: none;
+        border-radius: 7px;
+        outline: none;
+        box-shadow: inset 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ff00ff,
+          0 0 20px #8da011, 0 0 25px #7e2323, 0 0 30px #0eae36;
+        margin-top: 20px;
+      }
+      #qrcode {
+        margin: auto;
+        margin-top: 15px;
+      }
+
+      .btn,
+      .dwn {
+        padding: 10px 15px;
+        width: 100px;
+        border-radius: 10px;
+        border: none;
+        position: relative;
+        z-index: 0;
+        overflow: hidden;
+        color: #fff;
+        background: #231723;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 10px rgb(41, 225, 136), 0 0 20px rgb(234, 213, 52),
+          0 0 30px rgb(255, 102, 0);
+      }
+      .btn {
+        margin-top: 20px;
+        position: relative;
+        left: 64%;
+        bottom: 80px;
+      }
+      .dwn {
+        margin: auto;
+        margin-top: 10px;
+      }
+      .btn::before,
+      .dwn::before {
+        content: "";
+        position: absolute;
+        top: -4px;
+        left: -4px;
+        right: -4px;
+        bottom: -4px;
+        background: linear-gradient(
+          45deg,
+          #f71735,
+          #ff9f1c,
+          #fadf63,
+          #84dd63,
+          #98dfea,
+          #30bced,
+          #e899dc,
+          #ee2e31
+        );
+        background-size: 300% 300%;
+        z-index: -1;
+        filter: blur(8px);
+        animation: glowing 20s linear infinite;
+        border-radius: 12px;
+      }
+      @keyframes glowing {
+        0% {
+          background-position: 0 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0 50%;
+        }
+      }
+      .btn:active,
+      .dwn:active {
+        color: #231723;
+        background: #fff;
+        font-weight: bold;
+        box-shadow: 0 0 10px #ff0, 0 0 20px #ff0, 0 0 30px #ff0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <p>Enter text or url</p>
+      <input type="text" id="text" placeholder="Enter text or url" />
+      <button class="btn" id="generate">Gen</button>
+      <div id="qrcode"></div>
+      <button class="dwn" id="download">Download</button>
+    </div>
+
+    <!-- QRCode.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+    <script>
+      const qrContainer = document.getElementById("qrcode");
+      const generateBtn = document.getElementById("generate");
+      const downloadBtn = document.getElementById("download");
+
+      let qr;
+
+      generateBtn.addEventListener("click", () => {
+        const text = document.getElementById("text").value.trim();
+        qrContainer.innerHTML = ""; // clear previous QR
+        if (text) {
+          qr = new QRCode(qrContainer, {
+            text: text,
+            width: 150,
+            height: 150,
+          });
+        } else {
+          alert("Please enter text or URL");
+        }
+      });
+
+      downloadBtn.addEventListener("click", () => {
+        if (!qr) {
+          alert("Generate a QR code first!");
+          return;
+        }
+        const img =
+          qrContainer.querySelector("img") ||
+          qrContainer.querySelector("canvas");
+        const link = document.createElement("a");
+        link.href = img.src;
+        link.download = "qrcode.png";
+        link.click();
+      });
+    </script>
+  </body>
+</html>
